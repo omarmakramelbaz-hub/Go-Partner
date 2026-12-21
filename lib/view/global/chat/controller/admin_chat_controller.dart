@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../../../helpers/networking/api_helper.dart';
+import '../../../../helpers/networking/urls.dart';
 import '../model/admin_chat_model.dart';
 
 class AdminChatController extends ChangeNotifier {
@@ -87,7 +88,7 @@ class AdminChatController extends ChangeNotifier {
               if (receiverDeviceToken != '') 'receiver_device_token': receiverDeviceToken,
               if (senderDeviceToken != '') 'sender_device_token': senderDeviceToken,
               'admin_device_token': receiverDeviceToken,
-              'click_action': 'https://fasakhaninja.com/admin/chat/?user_id=$senderId',
+              'click_action': '${Urls.siteOrigin}/admin/chat/?user_id=$senderId',
             },
           );
           if (isToVendor == true) {
@@ -105,7 +106,7 @@ class AdminChatController extends ChangeNotifier {
                 'sender_device_token': senderDeviceToken,
                 'sender_name': senderName,
                 'receiver_name': receiverName,
-                'click_action': 'https://fasakhaninja.com/admin/chat/?user_id=$senderId',
+                'click_action': '${Urls.siteOrigin}/admin/chat/?user_id=$senderId',
               },
             );
           }

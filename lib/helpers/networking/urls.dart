@@ -14,7 +14,11 @@ class Urls {
   //      'https://backend.smartvision4p.com/faskhaNinja/public/api/';
 
   //! ===================> Live Api <=================== !//
-  static const String baseUrl = 'https://fasakhaninja.com/api/';
+  static const String baseUrl = 'https://faskhansta.com/api/';
+
+  /// The website the API is served from (scheme and host of [baseUrl]).
+  static String get siteOrigin => Uri.parse(baseUrl).origin;
+  static const String pusherAuth = '${baseUrl}pusher/auth';
 
   //! ===================> vendor <=================== !//
   static const String profile = '${baseUrl}profile';

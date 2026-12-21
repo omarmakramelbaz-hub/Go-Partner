@@ -191,7 +191,7 @@ class WalletController extends ChangeNotifier {
 
   Future<void> getRedirect() async {
     await ApiHelper.instance.get(
-      'https://fasakhaninja.com/api/pament/callback',
+      '${Urls.baseUrl}pament/callback',
     );
     notifyListeners();
   }
