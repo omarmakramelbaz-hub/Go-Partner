@@ -41,37 +41,7 @@ class ChatController extends ChangeNotifier {
     await _firestore.collection('orderChat').doc(orderId.toString()).collection('chat').doc(id).set(msg.toJson()).then((
       value,
     ) {
-      ApiHelper.instance.sendNotification(
-        deviceToken: receiverDeviceToken,
-        titleName: senderName,
-        body: text,
-        data: {
-          'order_id': orderId,
-          'notification_type': '8',
-          'account_type': accountType,
-          'receiver_device_token': receiverDeviceToken,
-          'sender_device_token': senderDeviceToken,
-          'sender_name': senderName,
-          'receiver_name': receiverName,
-        },
-      );
-
-      if (isVendor == true) {
-        ApiHelper.instance.sendNotification(
-          deviceToken: vendorDeviceToken,
-          titleName: senderName,
-          body: text,
-          data: {
-            'order_id': orderId,
-            'notification_type': '8',
-            'account_type': accountType,
-            'receiver_device_token': receiverDeviceToken,
-            'sender_device_token': senderDeviceToken,
-            'sender_name': senderName,
-            'receiver_name': receiverName,
-          },
-        );
-      }
+      ApiHelper.instance.notifyChat(chat: 'order', chatId: orderId, message: text);
     });
   }
 }
