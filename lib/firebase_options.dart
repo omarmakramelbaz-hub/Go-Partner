@@ -47,21 +47,23 @@ class DefaultFirebaseOptions {
     measurementId: 'G-2BN39RQZDR',
   );
 
+  // Android and iOS must match google-services.json and GoogleService-Info.plist: the server sends through that project,
+  // and Firebase refuses to start when the two differ.
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyByq-Wz6EZXITTN_E-TbtclqdhbsOKXt2Y',
-    appId: '1:547950781924:android:34cabc1101a4498b28d3f1',
-    messagingSenderId: '547950781924',
-    projectId: 'faskhaninja',
-    storageBucket: 'faskhaninja.appspot.com',
+    apiKey: 'AIzaSyD9c9vLzy5vq0ZCpSJQn54bMPcNfaM-lbI',
+    appId: '1:224648167390:android:b6dae5b50289340e56274f',
+    messagingSenderId: '224648167390',
+    projectId: 'fasakhaninjatest',
+    storageBucket: 'fasakhaninjatest.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyCsyMyPXy6aX7a7EbJoMnkjlFirdpkUfJ0',
-    appId: '1:547950781924:ios:919f0bbfb60b0c0e28d3f1',
-    messagingSenderId: '547950781924',
-    projectId: 'faskhaninja',
-    storageBucket: 'faskhaninja.appspot.com',
-    iosBundleId: 'com.smartvision.faskhaninjaVendor',
+    apiKey: 'AIzaSyDes7Ooxg_gu-CzcE5VH4m02pZF4uN9zLQ',
+    appId: '1:224648167390:ios:964492daef344b4256274f',
+    messagingSenderId: '224648167390',
+    projectId: 'fasakhaninjatest',
+    storageBucket: 'fasakhaninjatest.firebasestorage.app',
+    iosBundleId: 'com.fasakhaninja.delegate',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(

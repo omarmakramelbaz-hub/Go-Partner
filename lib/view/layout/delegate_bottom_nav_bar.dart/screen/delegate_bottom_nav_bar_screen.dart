@@ -15,6 +15,7 @@ import 'package:pusher_channels_flutter/pusher_channels_flutter.dart';
 
 import '../../../../helpers/locale/app_locale_key.dart';
 import '../../../../helpers/networking/notification_helper.dart';
+import '../../../../helpers/networking/push_device.dart';
 import '../../../../helpers/pusher_service/pusher_controller.dart';
 import '../../../../helpers/routes/app_routers_import.dart';
 import '../../../../helpers/utils/common_methods.dart';
@@ -48,6 +49,7 @@ class _DelegateBottomNavBarScreenState
   PusherController? _pusherController;
   FirebaseMessaging? _messaging;
   NotificationHelper? _notificationHelper;
+  final PushDevice _pushDevice = PushDevice();
   StreamSubscription<RemoteMessage>? _messages;
   StreamSubscription<RemoteMessage>? _openedMessages;
 
@@ -99,6 +101,7 @@ class _DelegateBottomNavBarScreenState
     );
     _messages?.cancel();
     _openedMessages?.cancel();
+    _pushDevice.stop();
     SoundNotification.instance.resetSession();
     super.dispose();
   }
@@ -242,7 +245,8 @@ class _DelegateBottomNavBarScreenState
       SoundNotification.instance.stopSound();
       _onNotificationTaped(message);
     });
-    _requestPermission();
+    // iOS gives the device only after the permission is answered.
+    _requestPermission().whenComplete(_pushDevice.start);
   }
 
   Future<NotificationSettings?> _requestPermission() async {
