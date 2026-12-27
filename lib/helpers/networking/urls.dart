@@ -18,6 +18,7 @@ class Urls {
 
   /// The website the API is served from (scheme and host of [baseUrl]).
   static String get siteOrigin => Uri.parse(baseUrl).origin;
+  static const String delegateDevice = '${baseUrl}delegate/device';
   static const String chatNotify = '${baseUrl}delegate/chat_notify';
   static const String pusherAuth = '${baseUrl}pusher/auth';
 
